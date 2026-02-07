@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torbox & Real-Debrid Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-cloud-arrow-down"></i> Debrid Manager</h1>
+            <div class="status-indicators">
+                <span class="status-item"><i class="fa-solid fa-circle text-success"></i> Torbox</span>
+                <span class="status-item"><i class="fa-solid fa-circle text-success"></i> Real-Debrid</span>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="openTab('download')">
+                <i class="fa-solid fa-download"></i> Download
+            </button>
+            <button class="tab-btn" onclick="openTab('search')">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+            <button class="tab-btn" onclick="openTab('history')">
+                <i class="fa-solid fa-clock-rotate-left"></i> History
+            </button>
+        </nav>
+
+        <main>
+            <!-- Download Tab -->
+            <section id="download" class="tab-content active">
+                <div class="card">
+                    <h2>Add New Torrent / Magnet</h2>
+                    <div class="input-group">
+                        <input type="text" placeholder="Paste Magnet Link or Info Hash..." id="magnetInput">
+                        <select id="serviceSelect">
+                            <option value="real-debrid">Real-Debrid</option>
+                            <option value="torbox">Torbox</option>
+                        </select>
+                        <button class="primary-btn" onclick="startDownload()">Start</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Active Downloads</h2>
+                    <ul class="download-list">
+                        <li class="download-item">
+                            <div class="download-info">
+                                <span class="filename">Ubuntu_22.04_LTS.iso</span>
+                                <span class="meta">2.4 GB &bull; Real-Debrid</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 75%"></div>
+                            </div>
+                            <div class="download-actions">
+                                <span class="percentage">75%</span>
+                                <button class="icon-btn text-danger"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </li>
+                        <li class="download-item">
+                            <div class="download-info">
+                                <span class="filename">Big_Buck_Bunny_4K.mp4</span>
+                                <span class="meta">800 MB &bull; Torbox</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 20%"></div>
+                            </div>
+                            <div class="download-actions">
+                                <span class="percentage">20%</span>
+                                <button class="icon-btn text-danger"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Search Tab -->
+            <section id="search" class="tab-content">
+                <div class="card">
+                    <h2>Search Torrents</h2>
+                    <div class="input-group">
+                        <input type="text" placeholder="Search for movies, shows, software..." id="searchQuery">
+                        <button class="primary-btn" onclick="performSearch()">Search</button>
+                    </div>
+                </div>
+                
+                <div class="search-results-container" id="searchResults">
+                    <!-- Mock Search and Results will be populated by JS -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <p>Enter a query above to find torrents.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Tab -->
+            <section id="history" class="tab-content">
+                <div class="card">
+                    <h2>Download History</h2>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Link</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Linux_Mint_Cinnamon.iso</td>
+                                <td>Real-Debrid</td>
+                                <td>Oct 24, 2023</td>
+                                <td><span class="badge success">Completed</span></td>
+                                <td><a href="#" class="link-btn">Get Link</a></td>
+                            </tr>
+                            <tr>
+                                <td>Open_Source_Project_v1.zip</td>
+                                <td>Torbox</td>
+                                <td>Oct 22, 2023</td>
+                                <td><span class="badge success">Completed</span></td>
+                                <td><a href="#" class="link-btn">Get Link</a></td>
+                            </tr>
+                            <tr>
+                                <td>Holiday_Photos_Archive.rar</td>
+                                <td>Real-Debrid</td>
+                                <td>Oct 20, 2023</td>
+                                <td><span class="badge danger">Expired</span></td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Debrid Manager &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
